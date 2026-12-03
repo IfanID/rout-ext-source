@@ -37,6 +37,25 @@ repo ini: `https://ifanid.github.io/rout-ext`):
 ./gradlew publishRepo -PrepoBaseUrl=<URL repo>
 ```
 
+### Uji lokal
+
+Bangun repo di folder sementara dengan URL localhost, lalu sajikan lewat server lokal:
+
+```bash
+./gradlew publishRepo \
+  -PrepoBaseUrl=http://127.0.0.1:3333 \
+  -PrepoOut="$HOME/tmp/rout-ext-local"
+
+cd "$HOME/tmp/rout-ext-local"
+python3 -m http.server 3333
+```
+
+Di Komikku: **Tempat ekstensi → Tambah →** `http://127.0.0.1:3333/index.json`.
+
+Selalu sertakan `-PrepoOut`, karena tanpanya `publishRepo` menulis ke `../rout-ext` (default) dan
+menimpa `index.json` repo Pages dengan URL localhost. `127.0.0.1` hanya berfungsi bila server
+berjalan di perangkat yang sama dengan Komikku.
+
 Sebelum menyunting ekstensi, multisrc theme, atau lib, baca
 [CONTRIBUTING.md](CONTRIBUTING.md) - berkas itu sumber aturan konvensi di repo ini.
 
