@@ -1,0 +1,14 @@
+[versions]
+# Used in [/gradle/build-logic/src/main/kotlin/AndroidBasePlugin.kt]
+android-sdk-min = "26"
+android-sdk-compile = "37"
+android-sdk-target = "37"
+java = "11"
+
+[plugins]
+android-base = { id = "rout.plugins.android.base" }
+extension = { id = "rout.plugins.extension" }
+library = { id = "rout.plugins.library" }
+spotless = { id = "rout.plugins.spotless" }
+multisrc = { id = "rout.plugins.theme" }
+repo = { id = "rout.plugins.repo" }

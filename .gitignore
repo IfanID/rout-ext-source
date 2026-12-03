@@ -1,0 +1,16 @@
+# Hasil build Gradle
+build/
+.gradle/
+.kotlin/
+
+# Berkas lokal Android
+local.properties
+captures/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+
+# Sistem operasi
+.DS_Store

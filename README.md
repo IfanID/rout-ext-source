@@ -1,0 +1,63 @@
+# Rout Ext
+
+Salinan pribadi [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source) yang
+hanya memuat ekstensi berbahasa Indonesia: `src/id` dengan 4 modul ber-`ContentWarning.SAFE`.
+
+Modul `NSFW` dan `MIXED` sengaja tidak disertakan, karena keduanya sama-sama ditandai
+`tachiyomi.extension.nsfw = 1` oleh aplikasi.
+
+## Build
+
+Kumpulkan APK debug semua ekstensi ke satu folder (4 modul):
+
+```bash
+./gradlew collectDebugApks
+```
+
+Hasilnya di `build/apk/debug/`. Arahkan langsung ke storage HP dengan:
+
+```bash
+./gradlew collectDebugApks -PapkOut=$HOME/sdcard/Documents/app/debug/rout-ext
+```
+
+Satu ekstensi saja:
+
+```bash
+./gradlew :src:id:komiku:assembleDebug
+```
+
+### Repo ekstensi
+
+Repo ekstensi: [IfanID/rout-ext](https://github.com/IfanID/rout-ext).
+
+Perbarui ekstensi dengan `publishRepo`; ganti `<URL repo>` dengan alamat repo ekstensi (milik
+repo ini: `https://ifanid.github.io/rout-ext`):
+
+```bash
+./gradlew publishRepo -PrepoBaseUrl=<URL repo>
+```
+
+Sebelum menyunting ekstensi, multisrc theme, atau lib, baca
+[CONTRIBUTING.md](CONTRIBUTING.md) - berkas itu sumber aturan konvensi di repo ini.
+
+## Lisensi
+
+    Copyright 2015 Javier Tomás
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+## Disclaimer
+
+Proyek ini tidak berafiliasi dengan penyedia konten mana pun, dan tidak berafiliasi dengan
+Mihon/Tachiyomi. Jangan meminta bantuan soal ekstensi ini di kanal dukungan resmi Mihon/Tachiyomi.
+Semua kredit kode sumber mengarah ke kontributor aslinya.
