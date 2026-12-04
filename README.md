@@ -28,6 +28,10 @@ Satu ekstensi saja:
 ./gradlew :src:id:komiku:assembleDebug
 ```
 
+APK debug memakai paket berakhiran `.dev` (mis. `com.rout.ext.id.komiku.dev`) supaya bisa dipasang
+berdampingan dengan versi rilis dari repo. Konsekuensinya build debug tidak dikenali repo rilis
+(tidak dapat pembaruan), tetapi sumbernya tetap terbaca karena dibaca langsung dari APK.
+
 ### Repo ekstensi
 
 Repo ekstensi: [IfanID/rout-ext](https://github.com/IfanID/rout-ext).
@@ -38,6 +42,12 @@ repo ini: `https://ifanid.github.io/rout-ext`):
 ```bash
 ./gradlew publishRepo -PrepoBaseUrl=<URL repo>
 ```
+
+`publishRepo` mengumpulkan APK **release**. Supaya bertanda tangan kunci rilis (bukan debug),
+root proyek perlu `signingkey.jks` (di repo ini symlink ke
+`~/.android/keystore/release.jks`) dan variabel `KEY_STORE_PASSWORD`, `ALIAS`, `KEY_PASSWORD`
+yang sudah di-set di `~/.zshrc`. Sidik sertifikat masuk ke `index.json` sebagai `signingKey`;
+mengganti kunci berarti semua ekstensi harus dipasang ulang.
 
 ### Uji lokal
 

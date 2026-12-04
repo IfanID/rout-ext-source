@@ -112,6 +112,12 @@ class ExtensionPlugin : Plugin<Project> {
                     @Suppress("UnstableApiUsage")
                     vcsInfo.include = false
                 }
+
+                // Paket debug dibedakan agar bisa terpasang berdampingan dengan ekstensi
+                // rilis dari repo, sama seperti applicationIdSuffix di app rout.
+                named("debug") {
+                    applicationIdSuffix = ".dev"
+                }
             }
 
             dependenciesInfo {

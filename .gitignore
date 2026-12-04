@@ -8,6 +8,9 @@ local.properties
 captures/
 .cxx/
 
+# Keystore signing (hanya symlink lokal, lihat README)
+signingkey.jks
+
 # IDE
 .idea/
 *.iml

@@ -51,7 +51,7 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val metadataFiles: ConfigurableFileCollection
 
-    /** Folder APK debug per modul; hanya sebagai input agar task ikut dijalankan ulang. */
+    /** Folder APK release per modul; hanya sebagai input agar task ikut dijalankan ulang. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val apkDirs: ConfigurableFileCollection
@@ -96,11 +96,11 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
                         val moduleDir = buildDir.parentFile
                         val key = "${moduleDir.parentFile.name}.${moduleDir.name}"
 
-                        val apkFile = File(buildDir, "outputs/apk/debug")
+                        val apkFile = File(buildDir, "outputs/apk/release")
                             .listFiles { f -> f.isFile && f.name.endsWith(".apk") }
                             ?.singleOrNull()
                         if (apkFile == null) {
-                            logger.warn("Lewati $key: APK debug tidak ditemukan")
+                            logger.warn("Lewati $key: APK release tidak ditemukan")
                             return@forEach
                         }
 
