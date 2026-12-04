@@ -1,14 +1,16 @@
 # Rout Ext
 
 Salinan pribadi [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source) yang
-hanya memuat ekstensi berbahasa Indonesia: `src/id` dengan 4 modul ber-`ContentWarning.SAFE`.
+hanya memuat ekstensi berbahasa Indonesia: `src/id` dengan 6 modul — 5 ber-`ContentWarning.SAFE`
+dan Kiryuu ber-`MIXED`.
 
-Modul `NSFW` dan `MIXED` sengaja tidak disertakan, karena keduanya sama-sama ditandai
-`tachiyomi.extension.nsfw = 1` oleh aplikasi.
+Modul `NSFW` sengaja tidak disertakan karena ditandai `tachiyomi.extension.nsfw = 1` oleh aplikasi.
+Modul `MIXED` (Kiryuu) ikut aturan yang sama, jadi hanya tampil bila opsi menampilkan sumber NSFW
+diaktifkan.
 
 ## Build
 
-Kumpulkan APK debug semua ekstensi ke satu folder (4 modul):
+Kumpulkan APK debug semua ekstensi ke satu folder (6 modul):
 
 ```bash
 ./gradlew collectDebugApks
