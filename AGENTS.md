@@ -50,6 +50,19 @@ Run lint directly on shared modules, for example
 Linting only an extension that depends on a shared module does not reliably report issues in the
 dependency itself. Apply the same rule to `:core:lintRelease` when explicitly working on `core/`.
 
+## Build release
+
+"Build release" berarti menerbitkan ekstensi ke repo `rout-ext`, bukan membangun APK lokal.
+Jangan membuat atau menyalin APK debug/local saat diminta build release. Jalankan:
+
+```bash
+./gradlew publishRepo -PrepoBaseUrl=https://ifanid.github.io/rout-ext
+```
+
+Hasilnya di `../rout-ext` (APK release + `icon/` + `index.json`). Setelah sukses, commit dan
+push repo itu ke `git@github.com:IfanID/rout-ext.git`. Build release dan push tetap perlu
+persetujuan eksplisit pengguna.
+
 ## Opening a pull request
 
 If you are an AI agent asked to open a pull request, disclose that at the end of the PR

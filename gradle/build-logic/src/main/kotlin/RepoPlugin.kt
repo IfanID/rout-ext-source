@@ -46,7 +46,7 @@ class RepoPlugin : Plugin<Project> {
             this.signingKey.set(repoSigningKey)
 
             extensionModules.forEach { module ->
-                metadataFiles.from(module.layout.buildDirectory.file("rout-repo-info.json"))
+                metadataFiles.from(module.layout.buildDirectory.file("rout-source-info.json"))
                 apkDirs.from(module.layout.buildDirectory.dir("outputs/apk/release"))
                 iconFiles.from(module.file("res/mipmap-xhdpi/ic_launcher.png"))
             }

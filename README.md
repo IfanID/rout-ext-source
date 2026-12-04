@@ -10,16 +10,21 @@ sumber NSFW diaktifkan.
 
 ## Build
 
+Butuh JDK 17 atau lebih baru dan Android SDK. Pilih JDK yang cocok dengan versi Gradle: Gradle
+di bawah 8.8 tidak jalan di JDK 25, jadi pakai JDK 21; Gradle 8.8 ke atas aman di JDK 25. Lokasi
+JDK dan SDK berbeda di tiap sistem (Linux, Windows 11, macOS), jadi `JAVA_HOME` dan `ANDROID_HOME`
+disetel sendiri sesuai tempat pemasangannya.
+
 Kumpulkan APK debug semua ekstensi ke satu folder (7 modul):
 
 ```bash
 ./gradlew collectDebugApks
 ```
 
-Hasilnya di `build/apk/debug/`. Arahkan langsung ke storage HP dengan:
+Hasilnya di `build/apk/debug/`. Arahkan ke folder lain dengan `-PapkOut`:
 
 ```bash
-./gradlew collectDebugApks -PapkOut=$HOME/sdcard/Documents/app/debug/rout-ext
+./gradlew collectDebugApks -PapkOut=<folder-tujuan>
 ```
 
 Satu ekstensi saja:
@@ -44,10 +49,10 @@ repo ini: `https://ifanid.github.io/rout-ext`):
 ```
 
 `publishRepo` mengumpulkan APK **release**. Supaya bertanda tangan kunci rilis (bukan debug),
-root proyek perlu `signingkey.jks` (di repo ini symlink ke
-`~/.android/keystore/release.jks`) dan variabel `KEY_STORE_PASSWORD`, `ALIAS`, `KEY_PASSWORD`
-yang sudah di-set di `~/.zshrc`. Sidik sertifikat masuk ke `index.json` sebagai `signingKey`;
-mengganti kunci berarti semua ekstensi harus dipasang ulang.
+letakkan `signingkey.jks` di root proyek dan setel `KEY_STORE_PASSWORD`, `ALIAS`, serta
+`KEY_PASSWORD`. Berkas keystore dan cara menyetel variabel lingkungan berbeda di tiap sistem
+(mis. `~/.zshrc`, `~/.bashrc`, PowerShell), jadi tidak disimpan di repo. Sidik sertifikat masuk
+ke `index.json` sebagai `signingKey`; mengganti kunci berarti semua ekstensi harus dipasang ulang.
 
 ### Uji lokal
 
@@ -56,9 +61,9 @@ Bangun repo di folder sementara dengan URL localhost, lalu sajikan lewat server 
 ```bash
 ./gradlew publishRepo \
   -PrepoBaseUrl=http://127.0.0.1:3333 \
-  -PrepoOut="$HOME/tmp/rout-ext-local"
+  -PrepoOut=<folder-sementara>
 
-cd "$HOME/tmp/rout-ext-local"
+cd <folder-sementara>
 python3 -m http.server 3333
 ```
 

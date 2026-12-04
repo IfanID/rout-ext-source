@@ -46,7 +46,7 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
     @get:Input
     abstract val contactWebsite: Property<String>
 
-    /** `rout-repo-info.json` per modul ekstensi. */
+    /** `rout-source-info.json` per modul ekstensi. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val metadataFiles: ConfigurableFileCollection
