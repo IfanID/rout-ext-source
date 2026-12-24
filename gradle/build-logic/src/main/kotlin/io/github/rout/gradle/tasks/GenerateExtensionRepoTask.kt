@@ -23,6 +23,7 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import java.io.File
+import java.security.MessageDigest
 
 /**
  * Menyusun `index.json` repo ekstensi (format Mihon/Komikku) dari metadata tiap
@@ -83,12 +84,17 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
         val base = baseUrl.get().trimEnd('/')
         val repoIconFile = repoIcon.get().asFile
         repoIconFile.copyTo(File(iconOut, repoIconFile.name), overwrite = true)
+        // URL ikon diberi sidik isi berkas agar cache klien tidak menahan ikon lama saat berkas diganti
+        val repoIconVersion = MessageDigest.getInstance("SHA-256")
+            .digest(repoIconFile.readBytes())
+            .take(4)
+            .joinToString("") { "%02x".format(it.toInt() and 0xFF) }
 
         val index = buildJsonObject {
             put("name", repoName.get())
             put("badgeLabel", badgeLabel.get())
             put("signingKey", signingKey.get())
-            put("iconUrl", "$base/icon/${repoIconFile.name}")
+            put("iconUrl", "$base/icon/${repoIconFile.name}?v=$repoIconVersion")
             putJsonObject("contact") {
                 put("website", contactWebsite.get())
                 put("discord", JsonNull)
