@@ -44,6 +44,7 @@ class RepoPlugin : Plugin<Project> {
             this.contactWebsite.set(repoContact)
             this.baseUrl.set(repoBaseUrl)
             this.signingKey.set(repoSigningKey)
+            this.repoIcon.set(target.layout.projectDirectory.file("repo/rout-ext.png"))
 
             extensionModules.forEach { module ->
                 metadataFiles.from(module.layout.buildDirectory.file("rout-source-info.json"))

@@ -12,9 +12,11 @@ import kotlinx.serialization.json.putJsonObject
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
@@ -46,6 +48,11 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
     @get:Input
     abstract val contactWebsite: Property<String>
 
+    /** Ikon repo ekstensi yang ditampilkan di daftar Tempat ekstensi. */
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val repoIcon: RegularFileProperty
+
     /** `rout-source-info.json` per modul ekstensi. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -74,11 +81,14 @@ abstract class GenerateExtensionRepoTask : DefaultTask() {
         val apkOut = File(out, "apk").apply { mkdirs() }
         val iconOut = File(out, "icon").apply { mkdirs() }
         val base = baseUrl.get().trimEnd('/')
+        val repoIconFile = repoIcon.get().asFile
+        repoIconFile.copyTo(File(iconOut, repoIconFile.name), overwrite = true)
 
         val index = buildJsonObject {
             put("name", repoName.get())
             put("badgeLabel", badgeLabel.get())
             put("signingKey", signingKey.get())
+            put("iconUrl", "$base/icon/${repoIconFile.name}")
             putJsonObject("contact") {
                 put("website", contactWebsite.get())
                 put("discord", JsonNull)
