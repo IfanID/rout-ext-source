@@ -76,6 +76,12 @@ berjalan di perangkat yang sama dengan Komikku.
 Sebelum menyunting ekstensi, multisrc theme, atau lib, baca
 [CONTRIBUTING.md](CONTRIBUTING.md) - berkas itu sumber aturan konvensi di repo ini.
 
+<!-- ROT -->
+## Pembaruan
+
+- Ikon repo Rout Ext diperbarui. Ikon ditulis otomatis oleh `publishRepo` dari `repo/rout-ext.png`.
+<!-- /ROT -->
+
 ## Lisensi
 
     Copyright 2015 Javier Tomás
